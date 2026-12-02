@@ -49,9 +49,9 @@ const fomShots = {
 }
 
 const billleafShots = {
-  dashboard: web("/products/billleaf/web_01_dashboard.webp", "Billleaf dashboard: outstanding invoices, time this week and project budgets", 1600, 1000),
-  invoice: web("/products/billleaf/web_02_invoice.webp", "Billleaf invoice with a credit note and recorded payments", 1600, 1000),
-  project: web("/products/billleaf/web_03_project.webp", "Billleaf project with time, costs, budget and a task board", 1600, 1000),
+  dashboard: web("/products/billleaf/web_01_dashboard.webp", "Billleaf home: outstanding and overdue invoices, time this week, payments received and a running timer", 1600, 1000),
+  invoice: web("/products/billleaf/web_02_invoice.webp", "Billleaf invoice with a recorded payment and the amount still due", 1600, 1000),
+  project: web("/products/billleaf/web_03_project.webp", "Billleaf project with its time, billable amount, profit and task board", 1600, 1000),
   reports: web("/products/billleaf/web_04_reports.webp", "Billleaf reports: profit and loss, expenses by category and a tax summary", 1600, 1000),
   time: { ...mobile("/products/billleaf/mobile_01_time.webp", "Billleaf mobile app: the timer and the day's time entries"), width: 599 },
   mInvoice: { ...mobile("/products/billleaf/mobile_02_invoice.webp", "Billleaf mobile app: an invoice with record payment, share PDF and email"), width: 599 },
@@ -233,9 +233,9 @@ export const PRODUCTS: Product[] = [
       },
     ],
     platforms: [
-      { name: "Web app", detail: "The full workspace for quotes, projects, invoices and reports.", href: "https://billleaf.com/" },
-      { name: "iPhone, iPad and Android", detail: "Timer with Live Activities, invoices, clients, books and receipt photos. Coming soon to the App Store and Google Play." },
-      { name: "Client portal", detail: "Your clients sign in with an emailed link, no password needed." },
+      { name: "Web app", detail: "The full workspace, plus a portal your clients open from an emailed link.", href: "https://billleaf.com/" },
+      { name: "iPhone and iPad", detail: "Download on the App Store.", href: "https://apps.apple.com/us/app/billleaf/id6841449930" },
+      { name: "Android", detail: "Get it on Google Play.", href: "https://play.google.com/store/apps/details?id=com.billleaf.app" },
     ],
     pricing: {
       intro: "Start free and upgrade when the business grows.",
