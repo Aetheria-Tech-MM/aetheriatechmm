@@ -55,6 +55,10 @@ const billleafShots = {
   reports: web("/products/billleaf/web_04_reports.webp", "Billleaf reports: profit and loss, expenses by category and a tax summary", 1600, 1000),
   time: { ...mobile("/products/billleaf/mobile_01_time.webp", "Billleaf mobile app: the timer and the day's time entries"), width: 599 },
   mInvoice: { ...mobile("/products/billleaf/mobile_02_invoice.webp", "Billleaf mobile app: an invoice with record payment, share PDF and email"), width: 599 },
+  home: { ...mobile("/products/billleaf/mobile_05_home.webp", "Billleaf mobile app home: cash on hand for the month, quick actions and a running timer"), height: 1303 },
+  timer: { ...mobile("/products/billleaf/mobile_06_timer.webp", "Billleaf mobile app: a running timer for a project task"), height: 1303 },
+  book: { ...mobile("/products/billleaf/mobile_07_book.webp", "Billleaf mobile app: a cashbook with cash in and out by category"), height: 1303 },
+  invoiceTime: { ...mobile("/products/billleaf/mobile_08_invoice_time.webp", "Billleaf mobile app: picking tracked hours to invoice, with the total"), height: 1303 },
 }
 
 export const PRODUCTS: Product[] = [
@@ -165,7 +169,7 @@ export const PRODUCTS: Product[] = [
     audience: "Freelancers and small studios, anywhere",
     chooser: { label: "I'm a freelancer", hint: "I send quotes, track time and invoice clients" },
     headline: "Win the work, do the work, get paid. In one place.",
-    summary: "Clients, quotes, contracts, projects, time, invoices, payments and receipts in one workspace, with a client portal and an iOS and Android app.",
+    summary: "Clients, quotes, contracts, projects, time, invoices, payments and books in one workspace, with a client portal and an iPhone, iPad and Android app.",
     promise: "Everything you enter once flows forward, from the first quote to the final receipt.",
     flow: ["Client", "Quote", "Contract", "Project", "Time", "Invoice", "Paid"],
     wins: [
@@ -176,7 +180,7 @@ export const PRODUCTS: Product[] = [
     facts: [
       { label: "For", value: "Freelancers and studios" },
       { label: "Currencies", value: "Any, per invoice" },
-      { label: "Platforms", value: "Web, iOS, Android" },
+      { label: "Platforms", value: "Web, iPhone, iPad, Android" },
       { label: "Pricing", value: "Free, Pro and Team" },
     ],
     problem: {
@@ -186,7 +190,8 @@ export const PRODUCTS: Product[] = [
     steps: [
       { title: "Quote and sign", text: "Send a quote the client accepts online, then turn it into a contract they sign in the portal." },
       { title: "Run the project", text: "Hourly or fixed-price projects with a task board, budgets, rates and costs.", shot: billleafShots.project },
-      { title: "Track your time", text: "A timer on web and mobile, a weekly timesheet and favourites for repeat work.", shot: billleafShots.time },
+      { title: "Track your time", text: "Start a timer on your phone and stop it on the web: it follows you live, even offline, and shows on the Lock Screen.", shot: billleafShots.timer },
+      { title: "Turn hours into invoices", text: "Pick the dates and entries, see the total, and the draft invoice is ready to send.", shot: billleafShots.invoiceTime },
       { title: "Invoice and get paid", text: "Invoices in any currency with reminders. Recording a payment issues a numbered receipt.", shot: billleafShots.invoice },
     ],
     featureGroups: [
@@ -196,13 +201,15 @@ export const PRODUCTS: Product[] = [
           { title: "Clients", text: "Contacts, a primary contact for documents, and their full history." },
           { title: "Quotes", text: "Clients accept or decline online; convert to a contract, project or invoice." },
           { title: "Contracts", text: "Templates with merge fields, signed by the client in the portal." },
+          { title: "Portfolio page", text: "A public page of your best work to share with new clients." },
         ],
       },
       {
         title: "Work",
         items: [
           { title: "Projects", text: "Hourly, fixed-price or non-billable, with estimates and a task board." },
-          { title: "Time tracking", text: "Timer, week calendar, weekly timesheet, tags and CSV import." },
+          { title: "Time tracking", text: "A timer that syncs live between web and phone, a week calendar, timesheets, tags and CSV import." },
+          { title: "Shared time reports", text: "A link that shows a client the hours you worked, with or without amounts." },
           { title: "Rates and profit", text: "Rates and costs per member, project and task, so each project shows its profit." },
         ],
       },
@@ -212,6 +219,7 @@ export const PRODUCTS: Product[] = [
           { title: "Invoices", text: "Any currency, taxes, PDFs, email, reminders and recurring schedules." },
           { title: "Credit notes", text: "Corrections go through credit notes; issued documents are never edited." },
           { title: "Payments and receipts", text: "Recording a payment issues a numbered receipt you can email." },
+          { title: "Ways to pay", text: "Bank, mobile wallet or crypto wallet details on every invoice; clients send proof in the portal." },
         ],
       },
       {
@@ -219,20 +227,21 @@ export const PRODUCTS: Product[] = [
         items: [
           { title: "Expenses", text: "Receipt photos, billable to a client and rebilled on their next invoice." },
           { title: "Reports", text: "Profit and loss by month, expenses by category and a tax summary." },
+          { title: "Cashbooks", text: "Books for the studio, home or a project, with cash in and out, categories and reports." },
           { title: "Teams", text: "Members, invitations and custom roles, plus API keys and signed webhooks." },
         ],
       },
     ],
     platforms: [
       { name: "Web app", detail: "The full workspace for quotes, projects, invoices and reports.", href: "https://billleaf.com/" },
-      { name: "iOS and Android", detail: "Timer, invoices, clients and expense photos on the go." },
+      { name: "iPhone, iPad and Android", detail: "Timer with Live Activities, invoices, clients, books and receipt photos. Coming soon to the App Store and Google Play." },
       { name: "Client portal", detail: "Your clients sign in with an emailed link, no password needed." },
     ],
     pricing: {
       intro: "Start free and upgrade when the business grows.",
       plans: [
-        { name: "Free", price: "Free", note: "For trying Billleaf with your first clients", items: ["1 member", "5 clients", "10 invoices a month", "Time tracking"] },
-        { name: "Pro", price: "Paid monthly or yearly", note: "For freelancers running their business on Billleaf", items: ["Unlimited clients and invoices", "Your logo and colours on documents", "Recurring invoices", "API access"] },
+        { name: "Free", price: "Free", note: "For trying Billleaf with your first clients", items: ["1 member", "5 clients", "10 invoices a month", "Time tracking", "2 cashbooks"] },
+        { name: "Pro", price: "Paid monthly or yearly", note: "For freelancers running their business on Billleaf", items: ["Unlimited clients, invoices and cashbooks", "Your logo and colours on documents", "Recurring invoices", "A public portfolio page", "API access"] },
         { name: "Team", price: "Paid monthly or yearly", note: "For studios and agencies working together", items: ["Unlimited members", "Custom roles", "Timesheet approvals", "Everything in Pro"] },
       ],
       footnote: "Current prices are on billleaf.com/pricing.",
@@ -241,11 +250,12 @@ export const PRODUCTS: Product[] = [
     faq: [
       { q: "Is there a free plan?", a: "Yes. The Free plan covers your first clients and invoices, with time tracking included. Upgrade to Pro or Team when you need more." },
       { q: "Can I invoice in my client's currency?", a: "Yes. Each client and invoice can use its own currency, and PDFs render Latin, Thai and Myanmar scripts." },
-      { q: "How do clients pay me?", a: "Clients pay you the way you already accept money, such as bank transfer, cash or a mobile wallet. They can send proof of payment from the portal, and recording the payment issues a receipt." },
+      { q: "How do clients pay me?", a: "Clients pay you the way you already accept money: bank transfer, cash, a mobile wallet or a crypto wallet. They send proof of payment from the portal (a transaction hash for crypto), and confirming it issues a receipt." },
+      { q: "Is there a mobile app?", a: "Yes, for iPhone, iPad and Android. It tracks time with a timer that syncs live with the web, writes invoices and quotes, records payments, keeps your books and notifies you when clients answer." },
       { q: "Do my clients need an account?", a: "No. They open the portal from an emailed link to accept quotes, sign contracts and download invoices and receipts." },
     ],
     hero: billleafShots.dashboard,
-    mobile: billleafShots.mInvoice,
+    mobile: billleafShots.home,
     gallery: [billleafShots.dashboard, billleafShots.project, billleafShots.reports],
   },
 ]
