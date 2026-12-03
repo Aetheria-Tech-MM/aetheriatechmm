@@ -148,6 +148,19 @@ export function ProductPlatforms({ product }: { product: Product }) {
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{platform.detail}</p>
               </>
             )
+            if (platform.href && platform.more) {
+              // The card stays one big link; the second link sits above it.
+              return (
+                <li key={platform.name} className="relative h-full rounded-lg border border-border bg-card p-6 transition-colors hover:border-product-line">
+                  <p className="flex items-center justify-between font-heading text-lg font-bold">
+                    <Link href={platform.href} className="after:absolute after:inset-0 after:rounded-lg">{platform.name}</Link>
+                    <HugeiconsIcon icon={ArrowUpRight01Icon} size={18} className="text-product-ink" />
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{platform.detail}</p>
+                  <Link href={platform.more.href} className="relative z-10 mt-3 inline-block text-sm font-medium text-product-ink underline underline-offset-4">{platform.more.label}</Link>
+                </li>
+              )
+            }
             return (
               <li key={platform.name}>
                 {platform.href ? (
