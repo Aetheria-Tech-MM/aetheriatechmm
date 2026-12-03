@@ -22,7 +22,8 @@ export type Product = {
   /** A step without a screenshot shows the product flow pipeline instead. */
   steps: { title: string; text: string; shot?: Shot }[]
   featureGroups: { title: string; items: { title: string; text: string }[] }[]
-  platforms: { name: string; detail: string; href?: string }[]
+  /** `more` is a second, smaller link on the card, such as a direct download. */
+  platforms: { name: string; detail: string; href?: string; more?: { label: string; href: string } }[]
   pricing: {
     intro: string
     plans: { name: string; price: string; note: string; items: string[] }[]
@@ -235,7 +236,7 @@ export const PRODUCTS: Product[] = [
     platforms: [
       { name: "Web app", detail: "The full workspace, plus a portal your clients open from an emailed link.", href: "https://billleaf.com/" },
       { name: "iPhone and iPad", detail: "Download on the App Store.", href: "https://apps.apple.com/us/app/billleaf/id6841449930" },
-      { name: "Android", detail: "Get it on Google Play.", href: "https://play.google.com/store/apps/details?id=com.billleaf.app" },
+      { name: "Android", detail: "Get it on Google Play.", href: "https://play.google.com/store/apps/details?id=com.billleaf.app", more: { label: "No Google Play? Download the APK", href: "https://github.com/mixin27/billleaf/releases/latest" } },
     ],
     pricing: {
       intro: "Start free and upgrade when the business grows.",
